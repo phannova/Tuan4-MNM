@@ -1,0 +1,99 @@
+-- --------------------------------------------------------
+-- Host:                         127.0.0.1
+-- Server version:               8.0.30 - MySQL Community Server - GPL
+-- Server OS:                    Win64
+-- HeidiSQL Version:             12.1.0.6537
+-- --------------------------------------------------------
+
+/*!40101 SET @OLD_CHARACTER_SET_CLIENT=@@CHARACTER_SET_CLIENT */;
+/*!40101 SET NAMES utf8 */;
+/*!50503 SET NAMES utf8mb4 */;
+/*!40103 SET @OLD_TIME_ZONE=@@TIME_ZONE */;
+/*!40103 SET TIME_ZONE='+00:00' */;
+/*!40014 SET @OLD_FOREIGN_KEY_CHECKS=@@FOREIGN_KEY_CHECKS, FOREIGN_KEY_CHECKS=0 */;
+/*!40101 SET @OLD_SQL_MODE=@@SQL_MODE, SQL_MODE='NO_AUTO_VALUE_ON_ZERO' */;
+/*!40111 SET @OLD_SQL_NOTES=@@SQL_NOTES, SQL_NOTES=0 */;
+
+
+-- Dumping database structure for my_store
+CREATE DATABASE IF NOT EXISTS `my_store` /*!40100 DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci */ /*!80016 DEFAULT ENCRYPTION='N' */;
+USE `my_store`;
+
+-- Dumping structure for table my_store.category
+CREATE TABLE IF NOT EXISTS `category` (
+  `id` int NOT NULL AUTO_INCREMENT,
+  `name` varchar(100) NOT NULL,
+  `description` text,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB AUTO_INCREMENT=18 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+-- Dumping data for table my_store.category: ~4 rows (approximately)
+INSERT INTO `category` (`id`, `name`, `description`) VALUES
+	(2, 'Máy tính', NULL),
+	(3, 'Tablet', NULL),
+	(16, 'Điện thoại', ''),
+	(17, 'Phụ kiện', NULL);
+
+-- Dumping structure for table my_store.product
+CREATE TABLE IF NOT EXISTS `product` (
+  `id` int NOT NULL AUTO_INCREMENT,
+  `name` varchar(100) NOT NULL,
+  `description` text,
+  `price` decimal(10,2) NOT NULL,
+  `image` varchar(255) DEFAULT NULL,
+  `category_id` int DEFAULT NULL,
+  PRIMARY KEY (`id`),
+  KEY `category_id` (`category_id`),
+  CONSTRAINT `product_ibfk_1` FOREIGN KEY (`category_id`) REFERENCES `category` (`id`) ON DELETE CASCADE
+) ENGINE=InnoDB AUTO_INCREMENT=79 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+-- Dumping data for table my_store.product: ~21 rows (approximately)
+INSERT INTO `product` (`id`, `name`, `description`, `price`, `image`, `category_id`) VALUES
+	(57, 'Điện thoại iPhone 14', 'Chính hãng, màn hình OLED', 18000000.00, '/uploads/1772769489_213.png', 16),
+	(58, 'Samsung Galaxy S22', 'Màn hình AMOLED, 5G', 15500000.00, '/uploads/1772769644_275.png', 16),
+	(59, 'Xiaomi Mi 11', 'Màn hình AMOLED, camera 108MP', 12000000.00, '/uploads/1772769585_713.png', 16),
+	(60, 'OPPO Reno 7', 'Pin lâu, sạc nhanh', 10500000.00, '/uploads/shoppin11233g.png', 16),
+	(62, 'Laptop Dell XPS 13', 'Màn hình 13 inch, pin lâu', 25000000.00, '/uploads/1772769516_328.png', 2),
+	(63, 'MacBook Pro 16', 'M1 Pro, màn hình Retina', 45000000.00, '/uploads/tải xuố1113ng.png', 2),
+	(64, 'ASUS ZenBook 14', 'Màn hình 14 inch, Intel Core i7', 18000000.00, '/uploads/tải xuốn1111g.png', 2),
+	(65, 'Lenovo ThinkPad X1 Carbon', 'Màn hình 14 inch, siêu nhẹ', 40000000.00, '/uploads/1773371855_781.png', 2),
+	(66, 'Acer Predator Helios 300', 'Card đồ họa RTX 3060', 30000000.00, '/uploads/shopping1212.png', 2),
+	(67, 'Tai nghe Sony WH-1000XM4', 'Chống ồn, âm thanh chất lượng cao', 5000000.00, '/uploads/1773374728_994.png', 17),
+	(68, 'Apple AirPods Pro 2', 'Chống ồn, thời lượng pin lâu', 6500000.00, '/uploads/shoppin12g.png', 17),
+	(69, 'Loa Bluetooth JBL Flip 5', 'Âm thanh sống động, chống nước', 2000000.00, '/uploads/tải xu11ống.png', 17),
+	(70, 'Sạc nhanh Anker PowerPort', 'Công suất 65W, tương thích với nhiều thiết bị', 1200000.00, '/uploads/shopping12.png', 17),
+	(71, 'Đế sạc không dây Samsung', 'Tương thích với Galaxy, sạc nhanh', 800000.00, '/uploads/shopping2.png', 17),
+	(72, 'Thẻ nhớ SanDisk 128GB', 'Lưu trữ cho điện thoại, máy tính', 500000.00, '/uploads/tải xuốn3.png', 17),
+	(73, 'Bao da iPhone 14', 'Chất liệu da cao cấp, bảo vệ máy tốt', 1000000.00, '/uploads/tải xuốn2g.png', 17),
+	(74, 'Bàn phím cơ Logitech', 'Đèn RGB, cảm giác gõ tuyệt vời', 2500000.00, '/uploads/tải xuốn1g.png', 17),
+	(75, 'Chuột không dây Logitech MX Master 3', 'Tiết kiệm năng lượng, thoải mái khi sử dụng', 1800000.00, '/uploads/shopping.png', 17),
+	(76, 'Webcam Logitech C920', 'Full HD, mic tích hợp', 1200000.00, '/uploads/tải xuống.png', 17),
+	(77, 'Taplet 17', 'Đắt!!', 2300000.00, '/uploads/1773979348_594.png', 3),
+	(78, 'Taplet 16', 'Đắt!!!', 400000.00, '/uploads/1773979394_741.png', 3);
+
+-- Dumping structure for table my_store.users
+CREATE TABLE IF NOT EXISTS `users` (
+  `id` int NOT NULL AUTO_INCREMENT,
+  `username` varchar(50) NOT NULL,
+  `password` varchar(255) NOT NULL,
+  `full_name` varchar(100) NOT NULL,
+  `email` varchar(100) NOT NULL,
+  `role` enum('user','admin') DEFAULT 'user',
+  `created_at` timestamp NULL DEFAULT CURRENT_TIMESTAMP,
+  `cart_data` text,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `username` (`username`),
+  UNIQUE KEY `email` (`email`)
+) ENGINE=InnoDB AUTO_INCREMENT=4 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+-- Dumping data for table my_store.users: ~3 rows (approximately)
+INSERT INTO `users` (`id`, `username`, `password`, `full_name`, `email`, `role`, `created_at`, `cart_data`) VALUES
+	(1, 'daratthay1', '$2y$10$w.SzRiOvYHXahoViINuoq.j1Wj4Z9UHm11RyHXWRtkQRw0pyafGre', 'PhanTam', 'phannova07@gmail.com', 'user', '2026-03-20 02:10:09', NULL),
+	(2, 'daratthay11', '$2y$10$yoxMBaa2lvLNIxtl4Xu0EO6sgK.gHPmOh/Y7mjAwjTNw4ir1wlVRi', 'Phan Van A', 'SSS@gmail.com', 'user', '2026-03-20 02:11:23', ''),
+	(3, 'Admin', '$2y$10$RBfGw2bzHX8uDI8en5njYevl03n0grKUcTIjcGkVcs/lHjOQlZUMW', 'Phan Van B', 'Admin@gmail.com', 'admin', '2026-03-20 03:49:30', '{"60":{"name":"OPPO Reno 7","price":"10500000.00","quantity":1,"image":"\\/uploads\\/shoppin11233g.png"}}');
+
+/*!40103 SET TIME_ZONE=IFNULL(@OLD_TIME_ZONE, 'system') */;
+/*!40101 SET SQL_MODE=IFNULL(@OLD_SQL_MODE, '') */;
+/*!40014 SET FOREIGN_KEY_CHECKS=IFNULL(@OLD_FOREIGN_KEY_CHECKS, 1) */;
+/*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
+/*!40111 SET SQL_NOTES=IFNULL(@OLD_SQL_NOTES, 1) */;
